@@ -67,7 +67,7 @@ build downloads crates according to `Cargo.lock`. For an offline Debian build,
 vendor the crates first with `cargo vendor` and add a `.cargo/config.toml`
 pointing at the vendor directory.
 
-The maintainer address (`maintainers@example.com`), Debian `Homepage` and RPM
+The maintainer address (`paul+github@mjr.org`), Debian `Homepage` and RPM
 `URL` are placeholders; update them before distributing packages.
 
 The proprietary NDI runtime is **not** packaged; see `debian/README.Debian`.

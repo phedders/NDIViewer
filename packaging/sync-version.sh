@@ -30,8 +30,8 @@ if [[ "${deb_version}" != "${VERSION}-1" ]]; then
     if command -v dch >/dev/null 2>&1; then
         (
             cd "${ROOT}"
-            DEBEMAIL="${DEBEMAIL:-maintainers@example.com}" \
-            DEBFULLNAME="${DEBFULLNAME:-ndi-viewer maintainers}" \
+            DEBEMAIL="${DEBEMAIL:-paul+github@mjr.org}" \
+            DEBFULLNAME="${DEBFULLNAME:-NDI Viewer maintainers}" \
                 dch --newversion "${VERSION}-1" --distribution unstable \
                     "New upstream release ${VERSION}."
         )

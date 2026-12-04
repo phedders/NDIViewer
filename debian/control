@@ -1,7 +1,7 @@
 Source: ndi-viewer
 Section: video
 Priority: optional
-Maintainer: ndi-viewer maintainers <maintainers@example.com>
+Maintainer: NDI Viewer maintainers <paul+github@mjr.org>
 Build-Depends:
  debhelper-compat (= 13),
  cargo,

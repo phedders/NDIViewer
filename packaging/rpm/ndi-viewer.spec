@@ -55,12 +55,12 @@ install -Dm644 packaging/ndi-viewer.1 %{buildroot}%{_mandir}/man1/ndi-viewer.1
 %license LICENSE
 
 %changelog
-* Sun Nov 15 2026 ndi-viewer maintainers <maintainers@example.com> - 0.2.0-1
+* Sun Nov 15 2026 NDI Viewer maintainers <paul+github@mjr.org> - 0.2.0-1
 - HUD hidden by default; add --hud and H/? toggles.
 - Source menu, active LAN scan, resolution menu, and low-bandwidth fallback.
 - Android graphical menus and Android TV APK; release builds.
 
-* Fri Nov 13 2026 ndi-viewer maintainers <maintainers@example.com> - 0.1.0-1
+* Fri Nov 13 2026 NDI Viewer maintainers <paul+github@mjr.org> - 0.1.0-1
 - Initial package.
 - Native Wayland/X11 NDI viewer with NDI 5/6 runtime loading.
 - Full NDI, NDI|HX2 and NDI|HX3, alpha and 10-bit formats.

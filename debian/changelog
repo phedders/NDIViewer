@@ -2,7 +2,7 @@ ndi-viewer (0.2.0-1) unstable; urgency=medium
 
   * New upstream release 0.2.0.
 
- -- ndi-viewer maintainers <maintainers@example.com>  Sun, 15 Nov 2026 21:44:25 +0000
+ -- NDI Viewer maintainers <paul+github@mjr.org>  Sun, 15 Nov 2026 21:44:25 +0000
 
 ndi-viewer (0.1.0-1) unstable; urgency=medium
 
@@ -11,4 +11,4 @@ ndi-viewer (0.1.0-1) unstable; urgency=medium
   * Supports full NDI, NDI|HX2 and NDI|HX3, alpha and 10-bit video formats.
   * Includes NDI audio playback, source discovery and an on-screen HUD.
 
- -- ndi-viewer maintainers <maintainers@example.com>  Fri, 13 Nov 2026 01:30:00 +0000
+ -- NDI Viewer maintainers <paul+github@mjr.org>  Fri, 13 Nov 2026 01:30:00 +0000

@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: ndi-viewer
-Upstream-Contact: ndi-viewer maintainers <maintainers@example.com>
+Upstream-Contact: NDI Viewer maintainers <paul+github@mjr.org>
 
 Files: *
 Copyright: 2026 ndi-viewer contributors
