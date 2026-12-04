@@ -11,10 +11,10 @@ use std::ffi::CString;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use clap::Parser;
-use ndi_viewer::ndi::bindings as sys;
 use ndi_viewer::ndi::NdiRuntime;
+use ndi_viewer::ndi::bindings as sys;
 
 #[derive(Parser, Debug)]
 #[command(about = "Send an NDI colour-bar test pattern with a stereo tone")]

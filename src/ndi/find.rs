@@ -3,7 +3,7 @@
 use std::ffi::{CStr, CString};
 use std::sync::Arc;
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use log::debug;
 
 use super::bindings as sys;
@@ -179,11 +179,7 @@ pub(crate) fn source_from_raw(raw: &sys::NDIlib_source_t) -> Option<Source> {
         let url = unsafe { CStr::from_ptr(raw.p_url_address) }
             .to_string_lossy()
             .into_owned();
-        if url.is_empty() {
-            None
-        } else {
-            Some(url)
-        }
+        if url.is_empty() { None } else { Some(url) }
     };
 
     Some(Source { name, url })

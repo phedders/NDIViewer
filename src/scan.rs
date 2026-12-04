@@ -303,38 +303,40 @@ where
 
     thread::scope(|scope| {
         for _ in 0..workers {
-            scope.spawn(|| loop {
-                if cancel.load(Ordering::Relaxed) {
-                    break;
-                }
-                let index = next.fetch_add(1, Ordering::Relaxed);
-                if index >= hosts.len() {
-                    break;
-                }
-                let host = hosts[index];
-                let (ndi_discovery, ndi_stream, discovery_server) = probe(host, timeout);
-                if ndi_discovery || ndi_stream {
-                    ndi_count.fetch_add(1, Ordering::Relaxed);
-                }
-                if discovery_server {
-                    server_count.fetch_add(1, Ordering::Relaxed);
-                }
-                let done = scanned.fetch_add(1, Ordering::Relaxed) + 1;
-                if let Ok(mut results) = results.lock() {
-                    results.push(ScanHost {
-                        ip: host,
-                        ndi_discovery,
-                        ndi_stream,
-                        discovery_server,
-                    });
-                }
-                if done == total || done % PROGRESS_STEP == 0 {
-                    progress(ScanProgress {
-                        scanned: done,
-                        total,
-                        ndi_hosts: ndi_count.load(Ordering::Relaxed),
-                        discovery_servers: server_count.load(Ordering::Relaxed),
-                    });
+            scope.spawn(|| {
+                loop {
+                    if cancel.load(Ordering::Relaxed) {
+                        break;
+                    }
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    if index >= hosts.len() {
+                        break;
+                    }
+                    let host = hosts[index];
+                    let (ndi_discovery, ndi_stream, discovery_server) = probe(host, timeout);
+                    if ndi_discovery || ndi_stream {
+                        ndi_count.fetch_add(1, Ordering::Relaxed);
+                    }
+                    if discovery_server {
+                        server_count.fetch_add(1, Ordering::Relaxed);
+                    }
+                    let done = scanned.fetch_add(1, Ordering::Relaxed) + 1;
+                    if let Ok(mut results) = results.lock() {
+                        results.push(ScanHost {
+                            ip: host,
+                            ndi_discovery,
+                            ndi_stream,
+                            discovery_server,
+                        });
+                    }
+                    if done == total || done % PROGRESS_STEP == 0 {
+                        progress(ScanProgress {
+                            scanned: done,
+                            total,
+                            ndi_hosts: ndi_count.load(Ordering::Relaxed),
+                            discovery_servers: server_count.load(Ordering::Relaxed),
+                        });
+                    }
                 }
             });
         }

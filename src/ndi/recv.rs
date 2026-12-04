@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use log::{debug, info, warn};
 
 use super::bindings as sys;
@@ -556,11 +556,7 @@ fn copy_metadata(raw: &sys::NDIlib_metadata_frame_t) -> Option<String> {
     let text = unsafe { CStr::from_ptr(raw.p_data) }
         .to_string_lossy()
         .into_owned();
-    if text.is_empty() {
-        None
-    } else {
-        Some(text)
-    }
+    if text.is_empty() { None } else { Some(text) }
 }
 
 fn sleep_interruptible(stop: &AtomicBool, duration: Duration) {

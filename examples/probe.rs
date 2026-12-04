@@ -10,11 +10,11 @@ use std::io::{BufWriter, Write};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use clap::Parser;
+use ndi_viewer::ndi::NdiRuntime;
 use ndi_viewer::ndi::find::{DiscoveryOptions, Finder, Source};
 use ndi_viewer::ndi::recv::{self, ReceiverConfig, ReceiverEvent};
-use ndi_viewer::ndi::NdiRuntime;
 use ndi_viewer::video::ConvertOptions;
 
 #[derive(Parser, Debug)]
