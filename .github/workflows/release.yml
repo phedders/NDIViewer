@@ -18,6 +18,8 @@ jobs:
     name: Debian, RPM and SRPM
     runs-on: ubuntu-latest
     steps:
+      - name: Initialize SHA-256 git
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
