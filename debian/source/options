@@ -1,0 +1,8 @@
+# Do not include Android build outputs or the proprietary NDI SDK in source
+# packages. The SDK is fetched separately for Android builds.
+tar-ignore = android/ndi-sdk
+tar-ignore = android/build
+tar-ignore = android/.toolchain
+tar-ignore = android/.cache
+tar-ignore = android/debug.keystore
+tar-ignore = *.apk

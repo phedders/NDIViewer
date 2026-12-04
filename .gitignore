@@ -1,0 +1,25 @@
+/target
+/build
+*.ppm
+*.deb
+*.rpm
+debian/ndi-viewer/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/debhelper-build-stamp
+
+# Android
+/android/build/
+/android/ndi-sdk/
+/android/.toolchain/
+/android/.cache/
+/android/debug.keystore
+/android/release.keystore
+/android/.release-signing.properties
+*.apk
+dist/
+*.dsc
+*.changes
+*.buildinfo
+*.tar.gz

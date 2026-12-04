@@ -1,0 +1,33 @@
+[package]
+name = "ndi-viewer"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Low-latency NDI viewer for Wayland and X11, with NDI|HX2/HX3 support through the NDI 5/6 runtime"
+license = "MIT"
+keywords = ["ndi", "viewer", "wayland", "x11", "video"]
+categories = ["multimedia::video", "gui"]
+
+[lib]
+name = "ndi_viewer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ndi-viewer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+cpal = "0.15"
+env_logger = "0.11"
+libloading = "0.8"
+log = "0.4"
+serde_json = "1"
+softbuffer = "0.4"
+winit = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

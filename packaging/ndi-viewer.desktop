@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NDI Viewer
+GenericName=NDI Stream Viewer
+Comment=View NDI video streams on Wayland or X11
+Exec=ndi-viewer
+Icon=ndi-viewer
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=NDI;video;stream;viewer;broadcast;
+StartupNotify=true

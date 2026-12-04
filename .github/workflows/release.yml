@@ -1,0 +1,63 @@
+name: Release packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    name: Debian, RPM and SRPM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev debhelper devscripts dpkg-dev fakeroot rpm
+      - name: Verify version
+        run: |
+          version="$(tr -d '[:space:]' < VERSION.txt)"
+          make check-version
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME#v}"
+            test "$version" = "$tag" || {
+              echo "VERSION.txt ($version) does not match tag v$tag" >&2
+              exit 1
+            }
+          fi
+      - name: Build Debian package
+        run: make deb
+      - name: Build RPM and SRPM
+        run: make rpm
+      - name: Collect packages
+        run: |
+          mkdir -p dist
+          cp ../ndi-viewer_*.deb dist/
+          cp build/rpmbuild/RPMS/x86_64/*.rpm dist/
+          cp build/rpmbuild/SRPMS/*.src.rpm dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ndi-viewer-packages
+          path: dist/
+          if-no-files-found: error
+      - name: Attach packages to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ndi-viewer ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/*

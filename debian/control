@@ -1,0 +1,32 @@
+Source: ndi-viewer
+Section: video
+Priority: optional
+Maintainer: ndi-viewer maintainers <maintainers@example.com>
+Build-Depends:
+ debhelper-compat (= 14),
+ cargo,
+ rustc (>= 1.85),
+ pkg-config,
+ libasound2-dev,
+ libwayland-dev,
+ libxkbcommon-dev,
+ libx11-dev,
+ libxcb1-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: ndi-viewer
+Architecture: any
+Depends: ${shlibs:Depends}
+Recommends: libwayland-client0, libxkbcommon0, libx11-6, libxcb1
+Description: low-latency NDI viewer for Wayland and X11
+ ndi-viewer is a native NDI client for Wayland and X11. It loads an installed
+ NDI 5 or NDI 6 runtime dynamically and displays full NDI, NDI|HX2 and NDI|HX3
+ streams, including alpha and 10-bit formats.
+ .
+ Video is presented through a software surface, so no GPU or Vulkan support is
+ required. NDI audio is played through the default output device with a short
+ jitter buffer.
+ .
+ The proprietary NDI runtime is not included in this package. Install the NDI 6
+ runtime (recommended) or NDI 5 runtime from Vizrt/NDI before using the viewer.

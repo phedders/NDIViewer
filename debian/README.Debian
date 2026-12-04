@@ -1,0 +1,14 @@
+ndi-viewer loads the NDI runtime dynamically. The NDI runtime is proprietary and
+is not shipped in this Debian package.
+
+Install the NDI 6 runtime (recommended, includes native NDI|HX2/HX3 decoding)
+or an NDI 5 runtime from Vizrt/NDI before starting the viewer. Run
+
+    ndi-viewer --info
+
+to verify which runtime was found and which formats it can decode.
+
+The runtime is searched for in the usual library directories. A specific
+library can be selected with:
+
+    ndi-viewer --ndi-lib /usr/local/lib/libndi.so.6

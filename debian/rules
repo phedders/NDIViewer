@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	:
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --locked
+endif
+
+override_dh_auto_install:
+	install -Dm755 target/release/ndi-viewer debian/ndi-viewer/usr/bin/ndi-viewer
+	install -Dm644 packaging/ndi-viewer.desktop debian/ndi-viewer/usr/share/applications/ndi-viewer.desktop
+	install -Dm644 packaging/ndi-viewer.svg debian/ndi-viewer/usr/share/icons/hicolor/scalable/apps/ndi-viewer.svg
+
+override_dh_auto_clean:
+	cargo clean

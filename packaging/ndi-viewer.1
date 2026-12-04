@@ -1,0 +1,158 @@
+.TH NDI-VIEWER 1 "November 2026" "ndi-viewer" "User Commands"
+.SH NAME
+ndi-viewer \- low-latency NDI viewer for Wayland and X11
+.SH SYNOPSIS
+.B ndi-viewer
+.RI [ options ]
+.SH DESCRIPTION
+.B ndi-viewer
+discovers NDI sources on the local network and displays the selected stream in
+a native Wayland or X11 window.  The NDI runtime is loaded dynamically at run
+time, so the same binary works with NDI 5 and NDI 6 and can display full NDI,
+NDI|HX2 and NDI|HX3 sources.
+.PP
+Video is rendered through a software surface.  NDI audio is played through the
+default output device with a short jitter buffer.  The on-screen HUD is hidden
+by default for a clean picture; press H or ? to show it.  It displays the
+source, video format, frame rate, queue/drop statistics and audio status.
+.PP
+The proprietary NDI runtime is not part of this package.  Install the NDI 6
+runtime (recommended) or an NDI 5 runtime separately.
+.SH OPTIONS
+.TP
+.BR \-s ", " \-\-source " " \fINAME\fR
+Connect to the source whose name matches \fINAME\fR exactly or as a
+case-insensitive substring.  If omitted, the first discovered source is
+selected automatically.
+.TP
+.B \-\-list
+List discoverable NDI sources and exit.
+.TP
+.B \-\-info
+Print the detected NDI runtime, API level and HX capability, then exit.
+.TP
+.BI \-\-ndi\-lib " " PATH
+Load the NDI runtime from \fIPATH\fR instead of searching the usual library
+directories.
+.TP
+.BR \-\-no\-local
+Do not include sources running on this machine in discovery.
+.TP
+.BI \-\-groups " " GROUPS
+Comma-separated NDI discovery groups.
+.TP
+.BI \-\-extra\-ips " " IPS
+Additional host names or IP addresses to query for sources.
+.TP
+.BI \-\-color\-format " " FORMAT
+Receiver colour format: \fBfastest\fR (default), \fBbest\fR, \fBuyvy\fR,
+\fBbgra\fR or \fBrgba\fR.
+.TP
+.BI \-\-bandwidth " " MODE
+Receiver bandwidth: \fBhighest\fR (default), \fBlowest\fR, \fBaudio-only\fR or
+\fBmetadata-only\fR.
+.TP
+.B \-\-no\-audio
+Disable audio output.
+.TP
+.BI \-\-audio\-device " " NAME
+Select an audio output device by name substring.
+.TP
+.BI \-\-gain " " DB
+Initial audio gain in dB, from \-60 to +24 (default 0).
+.TP
+.B \-\-fullscreen
+Start in fullscreen mode.
+.TP
+.BI \-\-scale " " FILTER
+Scaling filter: \fBbilinear\fR (default) or \fBnearest\fR.
+.TP
+.B \-\-full\-range
+Treat YUV input as full range instead of limited range.
+.TP
+.BR \-\-bt709 ", " \-\-bt601
+Force the colour matrix instead of selecting it by video height.
+.TP
+.BI \-\-window\-size " " WxH
+Initial window size in pixels (default 1280x720).
+.TP
+.BI \-\-discover\-timeout " " SECONDS
+Seconds to wait for sources in \fB\-\-list\fR mode (default 2).
+.TP
+.B \-\-no\-tally
+Do not send program tally to the source while viewing.
+.TP
+.B \-\-hud
+Start with the on-screen information overlay visible (hidden by default).
+.TP
+.BR \-v ", " \-vv
+Increase log verbosity.
+.SH KEY BINDINGS
+.TP
+.B 1\-9
+Connect to source 1 through 9.
+.TP
+.BR Tab ", " N ", " Right
+Next source.
+.TP
+.BR Shift+Tab ", " P ", " Left
+Previous source.
+.TP
+.BR F ", " F11
+Toggle fullscreen.
+.TP
+.B M
+Open or close the source menu.
+.TP
+.BR + ", " \-
+Increase or decrease volume by 1.5 dB.
+.TP
+.B S
+Open the active network scan prompt.
+.TP
+.B R
+Open the resolution menu.
+.TP
+.B U
+Mute or unmute audio.
+.TP
+.B C
+Toggle bilinear/nearest scaling.
+.TP
+.BR H " or " ?
+Show or hide the HUD.
+.TP
+.B I
+Log current stream information.
+.TP
+.B Esc
+Leave fullscreen, or quit.
+.TP
+.B Q
+Quit.
+.SH ENVIRONMENT
+.TP
+.B NDI_VIEWER_LIB
+Path to the NDI runtime library to load.
+.TP
+.BR NDI_RUNTIME_DIR_V6 ", " NDI_RUNTIME_DIR_V5 ", " NDI_RUNTIME_DIR
+Directories searched for \fBlibndi.so\fR.
+.TP
+.B RUST_LOG
+Log filter, for example \fBndi_viewer=debug\fR.
+.SH EXAMPLES
+.TP
+.B ndi-viewer --list
+Show the NDI sources visible on the network.
+.TP
+.B ndi-viewer --source "Camera 1"
+Connect to a source by name or partial name.
+.TP
+.B ndi-viewer --color-format best --fullscreen
+Prefer the highest-quality format and start fullscreen.
+.SH NOTES
+NDI is a registered trademark of Vizrt NDI AB.  The NDI runtime is proprietary
+software distributed under its own licence and is not included with this
+viewer.
+.SH SEE ALSO
+Documentation in \fI/usr/share/doc/ndi-viewer/\fR.
